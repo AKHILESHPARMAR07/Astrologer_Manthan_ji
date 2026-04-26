@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyotisacharya Pandit Manthan Nagar | Best Astrologer in Ujjain</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #050816;
+            --purple: #1a0b2e;
+            --white: #ffffff;
+            --glow: rgba(212, 175, 55, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Cinzel', serif; color: var(--gold); }
+
+        /* Unique Animation: Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s ease-in-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Unique Animation: Pulse Glow */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px var(--glow); }
+            50% { box-shadow: 0 0 30px var(--glow); transform: scale(1.02); }
+            100% { box-shadow: 0 0 10px var(--glow); }
+        }
+
+        /* Unique Animation: Background Zoom */
+        @keyframes bgZoom {
+            0% { background-size: 100% auto; }
+            100% { background-size: 110% auto; }
+        }
+
+        /* Language Toggle */
+        .lang-switch {
+            position: fixed; top: 90px; right: 20px; z-index: 1001;
+            background: var(--gold); padding: 5px; border-radius: 30px;
+            box-shadow: 0 0 15px var(--glow);
+        }
+        .lang-btn {
+            border: none; background: none; color: var(--dark); font-weight: bold;
+            cursor: pointer; padding: 8px 18px; border-radius: 20px; transition: 0.3s;
+        }
+        .lang-btn.active { background: var(--dark); color: var(--gold); }
+
+        /* Navigation */
+        header {
+            position: fixed; width: 100%; padding: 15px 5%; display: flex;
+            justify-content: space-between; align-items: center;
+            background: rgba(5, 8, 22, 0.95); z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3); backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 1.3rem; font-weight: bold; color: var(--gold); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.9rem; transition: 0.3s; font-weight: 500; }
+        .nav-links a:hover { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+
+        /* Hero Section with Zoom Animation */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(5, 8, 22, 0.6), rgba(5, 8, 22, 0.9)), 
+                        url('https://images.unsplash.com/photo-1614082242765-7c98ca0f3df3?q=80&w=1920') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 20px; overflow: hidden;
+            animation: bgZoom 20s infinite alternate linear;
+        }
+        .hero-content { z-index: 2; position: relative; }
+        .hero h1 { font-size: 3.8rem; margin-bottom: 20px; text-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; max-width: 850px; line-height: 1.8; }
+
+        /* Sections General */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 3px; background: var(--gold); margin: 20px auto; }
+
+        /* About Section (Glowing Image) */
+        .about { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; background: rgba(255,255,255,0.02); }
+        .about-img { flex: 1; min-width: 300px; text-align: center; }
+        .about-img img { 
+            width: 100%; max-width: 380px; border-radius: 30px; 
+            border: 4px solid var(--gold); 
+            animation: pulseGlow 4s infinite; 
+        }
+        .about-text { flex: 1.5; min-width: 300px; }
+        .about-text p { font-size: 1.1rem; margin-bottom: 20px; line-height: 1.8; opacity: 0.9; }
+
+        /* Grids */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .card { background: var(--purple); padding: 40px 30px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.2); text-align: center; transition: 0.4s; }
+        .card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card i { font-size: 3rem; color: var(--gold); margin-bottom: 25px; }
+
+        .puja-card {
+            background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(26,11,46,0.9));
+            padding: 25px; border-radius: 12px; border-left: 5px solid var(--gold);
+            font-weight: 600; font-size: 1.1rem; display: flex; align-items: center; gap: 15px;
+            transition: 0.3s;
+        }
+        .puja-card:hover { background: var(--gold); color: var(--dark); transform: scale(1.05); }
+
+        .prob-item { background: rgba(255, 77, 77, 0.05); border: 1px solid rgba(255, 77, 77, 0.2); padding: 20px; border-radius: 15px; display: flex; align-items: center; gap: 15px; }
+        .prob-item i { color: #ff4d4d; font-size: 1.5rem; }
+
+        /* Form */
+        .form-container { max-width: 850px; margin: 0 auto; background: var(--purple); padding: 50px; border-radius: 30px; border: 1px solid var(--gold); box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group.full { grid-column: span 2; }
+        label { display: block; margin-bottom: 8px; color: var(--gold); font-weight: 600; }
+        input, select { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(255,255,255,0.05); color: white; outline: none; }
+        
+        .btn { 
+            background: var(--gold); color: var(--dark); padding: 18px 40px; border: none; 
+            border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1.1rem; 
+            text-transform: uppercase; text-decoration: none; display: inline-block;
+            animation: pulseGlow 3s infinite;
+        }
+        .btn:hover { background: #fff; transform: translateY(-3px); }
+
+        /* Contact & Social */
+        .social-container { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; }
+        .social-link { text-decoration: none; color: var(--white); text-align: center; transition: 0.3s; }
+        .social-link i { font-size: 3.5rem; color: var(--gold); display: block; margin-bottom: 15px; transition: 0.3s; }
+        .social-link:hover { transform: translateY(-10px); color: var(--gold); }
+        .social-link:hover i { transform: scale(1.2); }
+
+        footer { padding: 40px; text-align: center; background: #03050d; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; color: white; text-decoration: none; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+
+        .lang-hi { display: none; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            section { padding: 70px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+    </div>
+
+    <header>
+        <a href="#" class="logo">
+            <span class="en">Pandit Manthan Nagar</span>
+            <span class="lang-hi">पंडित मंथन नागर</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about"><span class="en">About</span><span class="lang-hi">परिचय</span></a></li>
+            <li><a href="#services"><span class="en">Services</span><span class="lang-hi">सेवाएं</span></a></li>
+            <li><a href="#pujas"><span class="en">Pujas</span><span class="lang-hi">पूजन</span></a></li>
+            <li><a href="#booking"><span class="en">Book Now</span><span class="lang-hi">बुकिंग</span></a></li>
+        </ul>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+            <h1 class="en">Unlock Your Future</h1>
+            <h1 class="lang-hi">अपना भविष्य जानें</h1>
+            <p class="en">Authentic Vedic Astrology and Spiritual Solutions from Ujjain, the holy city of Mahakaleshwar.</p>
+            <p class="lang-hi">महाकालेश्वर की पावन नगरी उज्जैन से प्रामाणिक वैदिक ज्योतिष और आध्यात्मिक समाधान।</p>
+            <a href="#booking" class="btn" style="width: auto;">
+                <span class="en">Get Consultation</span>
+                <span class="lang-hi">परामर्श प्राप्त करें</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="about reveal" id="about">
+        <div class="about-img">
+            <img src="pandit-ji.jpg" alt="Jyotisacharya Pandit Manthan Nagar">
+        </div>
+        <div class="about-text">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">
+                <span class="en">Meet Pandit Ji</span>
+                <span class="lang-hi">पंडित जी का परिचय</span>
+            </h2>
+            <p class="en"><strong>Jyotisacharya Pandit Manthan Nagar</strong> is a globally recognized astrologer based in Ujjain. With an M.A. in Jyotish and a Diploma in Vastu, he provides accurate Kundali Analysis, Palmistry, and Vedic Rituals.</p>
+            <p class="lang-hi"><strong>ज्योतिषाचार्य पंडित मंथन नागर</strong> उज्जैन के एक प्रसिद्ध ज्योतिषाचार्य हैं। ज्योतिष में एम.ए. और वास्तु में डिप्लोमा के साथ, वे सटीक कुंडली विश्लेषण और वैदिक अनुष्ठान प्रदान करते हैं।</p>
+            <div style="color: var(--gold); font-weight: bold; font-size: 1.2rem;">
+                <i class="fas fa-certificate"></i> M.A. Jyotish | Vastu Expert
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="reveal" style="background: #030612;">
+        <h2 class="section-title"><span class="en">Our Services</span><span class="lang-hi">हमारी सेवाएं</span></h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-scroll"></i><h3 class="en">Kundali</h3><h3 class="lang-hi">कुंडली</h3></div>
+            <div class="card"><i class="fas fa-hand-paper"></i><h3 class="en">Palmistry</h3><h3 class="lang-hi">हस्तरेखा</h3></div>
+            <div class="card"><i class="fas fa-home"></i><h3 class="en">Vastu</h3><h3 class="lang-hi">वास्तु</h3></div>
+            <div class="card"><i class="fas fa-eye"></i><h3 class="en">Face Reading</h3><h3 class="lang-hi">मुखाकृति विज्ञान</h3></div>
+        </div>
+    </section>
+
+    <section class="problems reveal" id="problems">
+        <h2 class="section-title"><span class="en">Problems We Resolve</span><span class="lang-hi">समस्याएं जिनका समाधान हम करते हैं</span></h2>
+        <div class="grid">
+            <div class="prob-item"><i class="fas fa-coins"></i><span class="en">Financial Crisis</span><span class="lang-hi">आर्थिक तंगी</span></div>
+            <div class="prob-item"><i class="fas fa-briefcase"></i><span class="en">Career & Business</span><span class="lang-hi">करियर और व्यापार</span></div>
+            <div class="prob-item"><i class="fas fa-heart"></i><span class="en">Love & Marriage</span><span class="lang-hi">प्रेम और विवाह</span></div>
+            <div class="prob-item"><i class="fas fa-users"></i><span class="en">Family Disputes</span><span class="lang-hi">पारिवारिक विवाद</span></div>
+            <div class="prob-item"><i class="fas fa-shield-alt"></i><span class="en">Health Issues</span><span class="lang-hi">स्वास्थ्य समस्याएं</span></div>
+        </div>
+    </section>
+
+    <section id="pujas" class="reveal" style="background: #030612;">
+        <h2 class="section-title"><span class="en">Special Vedic Pujas in Ujjain</span><span class="lang-hi">उज्जैन में विशेष वैदिक पूजन</span></h2>
+        <div class="grid">
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Mangal Dosh Puja</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Kaal Sarp Dosh Puja</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Grahan Dosh Puja</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Kumbh Vivah</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Ark Vivah</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Grah Jap</div>
+            <div class="puja-card"><i class="fas fa-om" style="color: var(--gold);"></i> Navgrah Shanti Puja</div>
+        </div>
+    </section>
+
+    <section id="booking" class="reveal">
+        <h2 class="section-title"><span class="en">Book Your Session</span><span class="lang-hi">परामर्श के लिए बुकिंग</span></h2>
+        <div class="form-container">
+            <form id="astrologyForm">
+                <div class="form-grid">
+                    <div class="form-group"><label class="en">Full Name</label><label class="lang-hi">आपका नाम</label><input type="text" id="userName" required></div>
+                    <div class="form-group"><label class="en">Mobile Number</label><label class="lang-hi">मोबाइल नंबर</label><input type="tel" id="userMobile" required></div>
+                    <div class="form-group"><label class="en">Date of Birth</label><label class="lang-hi">जन्म तिथि</label><input type="date" id="userDob" required></div>
+                    <div class="form-group"><label class="en">Time of Birth</label><label class="lang-hi">जन्म समय</label><input type="time" id="userTob" required></div>
+                    <div class="form-group full"><label class="en">Place of Birth (City/State)</label><label class="lang-hi">जन्म स्थान (शहर/राज्य)</label><input type="text" id="userPob" required></div>
+                </div>
+                <button type="submit" class="btn"><span class="en">Submit Details</span><span class="lang-hi">विवरण सबमिट करें</span></button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal" style="background: #030612;">
+        <h2 class="section-title"><span class="en">Connect With Us</span><span class="lang-hi">हमसे जुड़ें</span></h2>
+        <div class="social-container">
+            <a href="https://www.instagram.com/Astropanditmanthannagar7" target="_blank" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+            <a href="https://wa.me/918889718189" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+            <a href="tel:8889718189" class="social-link"><i class="fas fa-phone-alt"></i><span>Call Now</span></a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/918889718189" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <footer><p>&copy; 2026 Jyotisacharya Pandit Manthan Nagar | Ujjain, MP, India</p></footer>
+
+    <script>
+        // Language Toggle Logic
+        function setLanguage(lang) {
+            const hi = document.querySelectorAll('.lang-hi');
+            const en = document.querySelectorAll('.en');
+            const btns = document.querySelectorAll('.lang-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            if (lang === 'hi') {
+                hi.forEach(el => el.style.display = 'inline-block');
+                en.forEach(el => el.style.display = 'none');
+                btns[1].classList.add('active');
+            } else {
+                hi.forEach(el => el.style.display = 'none');
+                en.forEach(el => el.style.display = 'inline-block');
+                btns[0].classList.add('active');
+            }
+        }
+
+        // WhatsApp Form Submit Logic
+        document.getElementById('astrologyForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Page ko reload hone se rokega
+            
+            // User ki details nikalna
+            let name = document.getElementById('userName').value;
+            let mobile = document.getElementById('userMobile').value;
+            let dob = document.getElementById('userDob').value;
+            let tob = document.getElementById('userTob').value;
+            let pob = document.getElementById('userPob').value;
+
+            // WhatsApp ka format banana
+            let whatsappMessage = `Jai Mahakal! Pandit Ji, New Consultation Request:%0A%0A` +
+                                  `*Name:* ${name}%0A` +
+                                  `*Mobile:* ${mobile}%0A` +
+                                  `*Date of Birth:* ${dob}%0A` +
+                                  `*Time of Birth:* ${tob}%0A` +
+                                  `*Place of Birth:* ${pob}`;
+
+            // Pandit Ji ka WhatsApp Number link
+            let whatsappLink = `https://wa.me/918889718189?text=${whatsappMessage}`;
+
+            // WhatsApp open karna
+            window.open(whatsappLink, '_blank');
+
+            // Form ko clear kar dena
+            this.reset();
+        });
+
+        // Scroll Reveal Animation Script
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger once on load
+    </script>
+</body>
+</html>
